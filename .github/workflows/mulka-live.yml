@@ -22,4 +22,4 @@ jobs:
         run: |
           git config user.name "Mulka live"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python3 .github/mulka_live.py --site . --minutes 55 --every 120 --push
+          python3 -u .github/mulka_live.py --site . --minutes 55 --every 120 --push
