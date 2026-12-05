@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LTSMjbq9Wp2dcs7blIlRNYNHJCfy8fk5AHUiKT0YU7U=' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com https://script.google.com https://script.googleusercontent.com; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t6odJka5pY9SN6hVVZVe23G+B6D/beWvC5skldnCUU4=' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com https://script.google.com https://script.googleusercontent.com; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>מעקב נווטים בשטח</title>
@@ -622,7 +622,9 @@ function render() {
     || `<p class="note">${w.length ? "לא נמצא נווט כזה" : "אין נתונים"}</p>`);
   const m = T.mulka, lastMan = Object.values(T.manual || {}).map(x => x.at).sort().pop();
   const at = s => { const d = new Date(s); return isNaN(d) ? "" : clock(d); };
-  $("src").textContent = [m ? `לפי הייצוא ממולקה מ-${at(m.at)}` : "עוד לא הועלה ייצוא ממולקה – לפי זמני הזינוק בלבד",
+  // the live results are read every few minutes and saved when they change (mulka_live.py): when they last changed
+  $("src").textContent = [m ? (m.by === "Mulka live" ? `לפי התוצאות החיות במולקה (שינוי אחרון ${at(m.at)})` : `לפי הייצוא ממולקה מ-${at(m.at)}`)
+    : "עוד לא הועלה ייצוא ממולקה – לפי זמני הזינוק בלבד",
     lastMan ? `סימון ידני אחרון ${at(lastMan)}` : "", age()].filter(Boolean).join(" · ");
   dayChart(all, rel, now);
   $("eodbtn").hidden = rel < 0;

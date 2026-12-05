@@ -1,0 +1,25 @@
+# Written by every build of the site (publish_site.py, FEED_YML): a change made here is written over.
+name: Mulka live results
+on:
+  schedule:
+    - cron: "*/15 3-19 * * *"
+  push:
+    branches: [main]
+    paths: [live.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mulka-live
+  cancel-in-progress: false
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+      - name: Today's competitions - who is back, from the Mulka live results, into track.json
+        run: |
+          git config user.name "Mulka live"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 .github/mulka_live.py --site . --minutes 55 --every 120 --push
